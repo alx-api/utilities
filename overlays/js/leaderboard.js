@@ -5,7 +5,7 @@ let leaderboardData = [];
 let leaderboardPage = 0;
 
 function getColumnCount(){
-    return leaderboardData.length > ROWS_PER_COLUMN * 2 ? 3 : 2;
+    return leaderboardData.length > ROWS_PER_COLUMN * 2 ? 3 : leaderboardData.length === ROWS_PER_COLUMN ? 1:2;
 }
 
 function getTeamsPerPage(){
