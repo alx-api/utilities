@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const API_URL = "https://api-dev.tvmirrey.workers.dev/bonushunt/bonuses";
+  const API_URL = "https://api.tvmirrey.workers.dev/bonushunt/bonuses";
   const REFRESH_INTERVAL_MS = 15_000;
 
   const listElement = document.querySelector("#bonus-list");
