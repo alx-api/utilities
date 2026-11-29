@@ -7,6 +7,8 @@
   const listElement = document.querySelector("#bonus-list");
   const countElement = document.querySelector("#bonus-count");
 
+  let renderedSignature = '';
+
   function createPlaceholder() {
     const placeholder = document.createElement("div");
     placeholder.className = "bonus-card__placeholder";
@@ -69,6 +71,20 @@
 
   function renderBonuses(items) {
     const bonuses = Array.isArray(items) ? items : [];
+    const signature = JSON.stringify(bonuses.map((item) => [
+      item?.id,
+      item?.slot?.id,
+      item?.slot?.name,
+      item?.slot?.provider,
+      item?.slot?.imageUrl,
+    ]));
+
+    if (signature === renderedSignature) {
+      listElement.setAttribute('aria-busy', 'false');
+      return;
+    }
+
+    renderedSignature = signature;
     countElement.textContent = bonuses.length;
     listElement.replaceChildren();
     listElement.setAttribute("aria-busy", "false");
@@ -81,9 +97,31 @@
       return;
     }
 
-    const fragment = document.createDocumentFragment();
-    bonuses.forEach((item, index) => fragment.append(createCard(item, index)));
-    listElement.append(fragment);
+    const track = document.createElement('div');
+    track.className = 'bonus-list__track';
+
+    const createGroup = (isDuplicate = false) => {
+      const group = document.createElement('div');
+      group.className = 'bonus-list__group';
+      if (isDuplicate) group.setAttribute('aria-hidden', 'true');
+      bonuses.forEach((item, index) => group.append(createCard(item, index)));
+      return group;
+    };
+
+    const firstGroup = createGroup();
+    track.append(firstGroup);
+    listElement.append(track);
+
+    requestAnimationFrame(() => {
+      const loopDistance = firstGroup.offsetHeight;
+      while (track.scrollHeight < listElement.clientHeight + loopDistance) {
+        track.append(createGroup(true));
+      }
+
+      const duration = Math.max(10, loopDistance / 32);
+      track.style.setProperty('--scroll-distance', `-${loopDistance}px`);
+      track.style.setProperty('--scroll-duration', `${duration}s`);
+    });
   }
 
   function renderError() {

@@ -83,13 +83,22 @@ h1 {
 }
 
 .bonus-list {
-  display: grid;
-  max-height: 680px;
-  gap: 10px;
+  height: 438px;
   padding: 16px 14px;
-  overflow: hidden auto;
-  scrollbar-color: var(--blue-dark) transparent;
-  scrollbar-width: thin;
+  overflow: hidden;
+}
+
+.bonus-list__track {
+  --scroll-duration: 20s;
+  --scroll-distance: -100%;
+  animation: bonus-scroll var(--scroll-duration) linear infinite;
+  will-change: transform;
+}
+
+.bonus-list__group {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 10px;
 }
 
 .bonus-card {
@@ -218,11 +227,15 @@ h1 {
   to { opacity: 1; transform: translateX(0); }
 }
 
+@keyframes bonus-scroll {
+  to { transform: translateY(var(--scroll-distance)); }
+}
+
 @media (max-width: 480px) {
   body { padding: 12px; }
   .bonus-hunt { width: calc(100vw - 24px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 1ms !important; }
+  .bonus-card { animation-duration: 1ms !important; }
 }
